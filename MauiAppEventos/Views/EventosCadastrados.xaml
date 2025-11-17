@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEventos.Views.EventosCadastrados"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Gray400}">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand">
+
+        <Label Text="Cadastro"
+               TextColor="{StaticResource Primary}"
+               FontSize="40"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame  Margin="10">
+            <HorizontalStackLayout>
+
+                <Label Text="Evento: "
+               TextColor="Blue"/>
+                <Label Text="Casamento" 
+               TextColor="{StaticResource Primary}" />
+
+            </HorizontalStackLayout>
+
+        </Frame>
+
+        <Frame  Margin="10">
+            <HorizontalStackLayout>
+
+                <Label Text="Local: "
+               TextColor="Blue"/>
+                <Label Text="Igreja Matriz" 
+               TextColor="{StaticResource Primary}" />
+
+            </HorizontalStackLayout>
+
+        </Frame>
+
+        <Frame  Margin="10">
+            <HorizontalStackLayout>
+
+                <Label Text="Participantes: "
+                       TextColor="Blue"/>
+                <Label Text="{Binding Qntparticipantes}" 
+                       TextColor="{StaticResource Primary}" />
+
+            </HorizontalStackLayout>
+            
+        </Frame>
+
+        <Frame Margin="10">
+
+            <Grid ColumnDefinitions="*, *, *"
+                  RowDefinitions="auto, auto">
+                <Label Grid.Row="0" Grid.Column="0" Text="Início: " TextColor="Blue"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="Término: " TextColor="Blue"/>
+                <Label Grid.Row="0" Grid.Column="2" Text="Dias: " TextColor="Blue"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Datainicio,StringFormat='{}{0:dd/mm/yyyy'}" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Datatermino,StringFormat='{}{0:dd/mm/yyyy'}" />
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding Dias}"/>
+            </Grid>
+            
+        </Frame>
+
+        <Frame Margin="10">
+
+            <HorizontalStackLayout>
+                
+                <Label Text="Custo Total: " TextColor="Blue"/>
+                <Label Text="{Binding CustoTotal,StringFormat='{}{0:c'}"/>
+                
+            </HorizontalStackLayout>
+        </Frame>
+
+        <Button Text="Voltar" 
+                HorizontalOptions="Center"
+                Clicked="Button_Clicked"/>
+
+    </VerticalStackLayout>
+    
+</ContentPage>

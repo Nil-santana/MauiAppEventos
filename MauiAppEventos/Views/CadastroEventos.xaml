@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEventos.Views.CadastroEventos"
+             Title="CadastroEventos"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Gray400}">
+    
+    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10"
+                         Spacing="10"
+                          >
+        <Label Text="Cadastro De Eventos"
+               FontSize="35"
+               TextColor="{StaticResource Primary}"
+               VerticalOptions="Center" 
+               HorizontalOptions="Center" />
+
+        <Frame Padding="10">
+            <VerticalStackLayout>
+
+              
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Nome do evento:"
+                           TextColor="Blue"/>
+                    <Entry x:Name="txt_Evento"/>
+                
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Local do evento:"
+                           TextColor="Blue"/>
+                    <Entry x:Name="txt_Local"/>
+
+                <Grid RowDefinitions="auto, auto"
+                      ColumnDefinitions="*, *, 2*">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Participantes:"
+                           TextColor="Blue"/>
+                    
+                    <Label Grid.Row="0" Grid.Column="2"
+                           TextColor="Black"
+                           Text="{Binding Value}" 
+                           BindingContext="{x:Reference stp_participantes}"/>
+                </Grid>
+
+                <Stepper Grid.Row="0" Grid.Column="2"
+                         x:Name="stp_participantes"
+                         Minimum="0"
+                         Maximum="10"
+                         Increment="1" />
+
+                <Frame Padding="10" Margin="10">
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Data Do Evento:"
+                               TextColor="Blue"/>
+                        
+                        <HorizontalStackLayout>
+                            <Label Text="Início: "
+                                   TextColor="Blue"/>
+                            <DatePicker x:Name="ptc_inicio"
+                                        Format="dd/mm/yyyy" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="Término:"
+                                   TextColor="Blue"/>
+                            <DatePicker x:Name="ptc_termino"
+                                        Format="dd/mm/yyyy" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+                <Button Text="Cadastrar" Clicked="Button_Clicked"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+    </VerticalStackLayout>
+    
+</ContentPage>
